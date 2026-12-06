@@ -3,3 +3,9 @@
 # fails instead of being read as prose.
 --error-unless-alert-pattern
 (?i)NOTE|TIP|IMPORTANT|WARNING|CAUTION
+
+# TEMPORARY: a state change without a new editor kit, to see the check fail.
+--set-config-at
+states
+--set-config-value
+[{"id":"Off","display-name":"Off"},{"id":"Minimum","display-name":"Minimum"},{"id":"Medium","display-name":"Medium"},{"id":"Maximum","display-name":"Maximum"},{"id":"Turbo","display-name":"Turbo"}]

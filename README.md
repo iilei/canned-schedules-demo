@@ -44,6 +44,10 @@ the same commands.
   change. `.editor-support/README.md` says how to load it (needs canned-schedules 0.3.8 or later).
 - `mise run editor <file>`: opens a schedule in nano with the kit's colours.
 
+The workflow `.github/workflows/editor-kit.yml` checks on every push and pull request that changes the kit or
+`canned-schedules.args` that the committed kit still matches the args, with the
+[companion's editor kit check](https://iilei.github.io/canned-schedules-companion/editor-kit.html).
+
 None of the tasks talks to GitHub or GitLab. The workflow posts the comment; the tasks only write files.
 
 ## The issue comment

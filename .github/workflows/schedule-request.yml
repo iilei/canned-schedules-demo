@@ -50,7 +50,7 @@ jobs:
             printf '\n%s\n' "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: iilei/canned-schedules-companion@906182f426dbb4f4531dbdb6a99b53360fc9268f # v0.3.1
+      - uses: iilei/canned-schedules-companion@ef53ba7c8ed44b9e2b706f9c708ab42366cd0cc1 # v0.3.12
         with:
           body-file: ${{ runner.temp }}/request.md
           args: ${{ steps.flags.outputs.args }}

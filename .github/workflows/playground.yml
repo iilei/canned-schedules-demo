@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: iilei/canned-schedules-companion/playground@bbbc63d29654db02af538f94b90694ba25ea6dc5 # v0.3.4
+      - uses: iilei/canned-schedules-companion/playground@ef53ba7c8ed44b9e2b706f9c708ab42366cd0cc1 # v0.3.12
         with:
           name: canned-schedules demo
 

@@ -1,0 +1,24 @@
+# Checks that the committed editor kit (.editor-support) matches canned-schedules.args: after a change to the states,
+# write it again with `mise run schedule:editor-kit` and commit it, or this job fails and names the stale files.
+name: Editor kit
+
+on:
+  push:
+    branches: [main]
+    paths: [.editor-support/**, canned-schedules.args, .github/workflows/editor-kit.yml]
+  pull_request:
+    paths: [.editor-support/**, canned-schedules.args, .github/workflows/editor-kit.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  editor-kit:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: iilei/canned-schedules-companion/editor-kit@b8996f5bcc5fb3845d1b33199d9d92778aaca9c4 # v0.3.13

@@ -1,0 +1,32 @@
+{
+  "name": "editor-kit",
+  "displayName": "Canned Schedules",
+  "description": "canned-schedules 0.3.8, config sha256:f96bc8f09fa700290714cfb0afb18869cf52ff7c0c25b5aa0838654531d1e866",
+  "version": "0.3.8",
+  "publisher": "canned-schedules",
+  "license": "FSL-1.1-ALv2",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "canned-schedule",
+        "configuration": "./language-configuration.json",
+        "aliases": [
+          "Canned Schedule"
+        ],
+        "extensions": [
+          ".canned-schedule.md"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "canned-schedule",
+        "scopeName": "text.html.markdown.canned-schedule",
+        "path": "./syntaxes/canned-schedule.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -36,6 +36,6 @@ jobs:
           BODY: ${{ github.event.issue.body }}
         run: printf '%s' "$BODY" > "$RUNNER_TEMP/issue.md"
 
-      - uses: iilei/canned-schedules-companion/promote@bbbc63d29654db02af538f94b90694ba25ea6dc5 # v0.3.4
+      - uses: iilei/canned-schedules-companion/promote@ef53ba7c8ed44b9e2b706f9c708ab42366cd0cc1 # v0.3.12
         with:
           body-file: ${{ runner.temp }}/issue.md

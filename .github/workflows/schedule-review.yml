@@ -2,8 +2,9 @@ name: schedule review
 
 # Reviews pull requests that change the catalog, such as proposals from the playground: one comment kept up to date with
 # the report and the week, the Schedule label while every changed schedule is valid, and a title named after the
-# schedules while the pull request has GitHub's default ("Create night-shift.canned-schedule.md"). The flags come from
-# canned-schedules.args on the base branch, so a pull request can't loosen its own check.
+# schedules while the pull request has GitHub's default ("Create night-shift.canned-schedule.md"). A pull request whose
+# schedule an open issue sealed (Ready ticked, label "Schedule ready") is linked to it and closes it on merge. The flags
+# come from canned-schedules.args on the base branch, so a pull request can't loosen its own check.
 on:
   pull_request:
     paths:
@@ -24,10 +25,11 @@ jobs:
     permissions:
       contents: read
       pull-requests: write # The comment, the label and the title.
+      issues: write # Reads the sealed issues and notes on the one a pull request answers.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # The diff needs the base commit.
           persist-credentials: false
 
-      - uses: iilei/canned-schedules-companion/review@5a974e1e1ae2a2684f33ed8f9184ba08e074b4ea # v0.3.14
+      - uses: iilei/canned-schedules-companion/review@a8c787e94460b6de019ca31a34ffb2d5ac9861fa # v0.5.0

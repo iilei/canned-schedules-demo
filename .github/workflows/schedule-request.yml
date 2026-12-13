@@ -25,7 +25,7 @@ jobs:
     # Job permissions replace the workflow's, so contents: read is repeated for the checkout.
     permissions:
       contents: read
-      issues: write # Posts, updates or deletes the bot's own comment, and sets or removes the label.
+      issues: write # The bot's own comments, the labels and the Ready seal (which reads the issue's edit history).
     steps:
       # Actions are pinned to commit SHAs; the comment names the release.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,7 +50,7 @@ jobs:
             printf '\n%s\n' "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: iilei/canned-schedules-companion@5a974e1e1ae2a2684f33ed8f9184ba08e074b4ea # v0.3.14
+      - uses: iilei/canned-schedules-companion@a8c787e94460b6de019ca31a34ffb2d5ac9861fa # v0.5.0
         with:
           body-file: ${{ runner.temp }}/request.md
           args: ${{ steps.flags.outputs.args }}

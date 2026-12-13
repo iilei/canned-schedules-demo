@@ -21,4 +21,4 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: iilei/canned-schedules-companion/editor-kit@e7a3c34060cd070ac1f5003983b9e1921e3750e9 # v0.5.1
+      - uses: iilei/canned-schedules-companion/editor-kit@7fe72641943a3855055c0af3edfca191adf19975 # v0.5.2

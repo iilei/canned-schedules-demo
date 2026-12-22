@@ -1,5 +1,5 @@
 {
-  "comment": "canned-schedules 0.3.10, config sha256:f96bc8f09fa700290714cfb0afb18869cf52ff7c0c25b5aa0838654531d1e866",
+  "comment": "canned-schedules 0.4.0, config sha256:62904747b3454603f7dfa7cc424297b7ba634def4ef23a1a7d116413010aa4e5",
   "scopeName": "markdown.canned-schedule.injection",
   "injectionSelector": "L:text.html.markdown -markup.fenced_code -markup.raw -comment",
   "repository": {

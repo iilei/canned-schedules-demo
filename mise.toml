@@ -4,7 +4,7 @@
 [tools]
 # The release binary from GitHub. mise checks the download against the SHA-256 digest GitHub records for the asset;
 # the GPG signatures can be checked with the canned-schedules repo's release:verify task.
-"github:iilei/canned-schedules" = "0.3.10"
+"github:iilei/canned-schedules" = "0.4.0"
 
 [tasks."schedule:render"]
 description = "Render *.canned-schedule.md files into .json, .svg and .txt next to them, and print the text form"
@@ -12,6 +12,17 @@ usage = '''
 arg "[file]..." var=#true help="Schedule files (default: every *.canned-schedule.md that git doesn't ignore)"
 '''
 run = 'eval "set -- ${usage_file:-}"; sh scripts/canned-schedule render "$@"'
+
+[tasks."schedule:watch"]
+description = "Redraw a schedule's week on every save, and write its .json, .svg and .txt while it is valid (Ctrl+C ends it)"
+usage = '''
+flag "--highlight-changes" help="Show the cells that changed with each save in reverse video, for one poll interval"
+flag "--poll-interval-ms <ms>" help="How often to look at the file, 1 to 1000 (default 150)"
+arg "<file>" help="The schedule, e.g. schedules/<name>.canned-schedule.md"
+'''
+# raw: the terminal to itself, for the redraw and for Ctrl+C
+raw = true
+run = 'sh scripts/canned-schedule watch ${usage_highlight_changes:+--highlight-changes} ${usage_poll_interval_ms:+--poll-interval-ms "$usage_poll_interval_ms"} "$usage_file"'
 
 [tasks."schedule:check"]
 description = "Check one schedule proposal (e.g. an issue body) and write the report and the comment to post"

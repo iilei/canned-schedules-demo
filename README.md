@@ -32,6 +32,12 @@ the same commands.
   `.canned-schedule.txt` (the text form: the canonical schedule with the ASCII preview). It prints the text form, in
   colour on a terminal, reports every broken file before it fails, and deletes outputs that would otherwise be stale:
   those of a file that failed, and those whose source is gone. Files git tracks are never deleted.
+- `mise run schedule:watch <file>`: redraws the schedule's week, in colour, every time the file is saved, and writes
+  the same three files next to it while the schedule is valid. When it breaks, the diagnostics show instead and the
+  files of the last valid save stay; the status line says from when. It runs `canned-schedules watch` with the
+  arguments from `canned-schedules.args` (restart it after changing them) until Ctrl+C, and goes well in a second
+  terminal next to the editor. `--highlight-changes` before the file shows what each save changed (cells, the title)
+  in reverse video, for one poll interval (`--poll-interval-ms 500` makes it a half-second flash).
 - `mise run schedule:check <file> [out-dir]`: checks one proposal, for example an issue body, and writes
   `report.md`, `report.json`, `comment.md` and, for a valid schedule, `schedule.json`, `schedule.txt` and
   `schedule.svg` into `out-dir` (default `canned-schedule-report`, gitignored). `comment.md` is the comment the

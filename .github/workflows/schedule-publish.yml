@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - id: publish
-        uses: iilei/canned-schedules-companion/publish@7fe72641943a3855055c0af3edfca191adf19975 # v0.5.2
+        uses: iilei/canned-schedules-companion/publish@a4807473e6c5b6880fe9c019fe8f1e862530bcdf # v0.6.0
         with:
           post-fetch-script: scripts/publish-summary.sh
 

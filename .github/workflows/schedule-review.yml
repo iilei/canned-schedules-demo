@@ -32,4 +32,4 @@ jobs:
           fetch-depth: 0 # The diff needs the base commit.
           persist-credentials: false
 
-      - uses: iilei/canned-schedules-companion/review@7fe72641943a3855055c0af3edfca191adf19975 # v0.5.2
+      - uses: iilei/canned-schedules-companion/review@a4807473e6c5b6880fe9c019fe8f1e862530bcdf # v0.6.0
